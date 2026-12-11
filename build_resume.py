@@ -36,8 +36,8 @@ def skill(label, text): return '<p class="sk"><b>%s:</b> %s</p>' % (label, text)
 html = ''
 html += section('Summary')
 html += ('<p class="just">Chemical engineering undergraduate at NIT Calicut with an interest in refinery and process plant '
-         'operations. Built a DWSIM model of a crude and vacuum refinery with a heat-recovery network, a shell-and-tube '
-         'exchanger design tool and an Aspen Plus biodiesel unit, and completed plant internships at Reliance, IOCL and '
+         'operations. Built a DWSIM crude and vacuum unit with a costed heat-recovery network, the exchanger design tool used '
+         'to size it and a crude-selection study from lab data, and completed plant internships at Reliance, IOCL and '
          'Jubilant Ingrevia. Also applies machine learning to plant data.</p>')
 
 html += section('Experience')
@@ -54,19 +54,25 @@ html += ('<ul><li>Analyzed the end-to-end production of aqueous choline chloride
          'handling through concentration, storage and product dispatch.</li></ul>')
 
 html += section('Process Engineering Projects')
-html += proj('Heat-Integrated Crude and Vacuum Refinery Flowsheet', 'DWSIM, Peng&ndash;Robinson, Pinch Analysis', [
-    'Built a 100 kbpd heavy sour crude (27.6 API, 2.85 wt% sulphur) and vacuum distillation complex in DWSIM, '
-    'with desalting, a pre-fractionator, rigorous light-ends columns, amine treating, MEROX sweetening and Claus sulphur '
-    'recovery, closing the mass and sulphur balances.',
-    'Ran a pinch analysis (minimum hot utility about 28 MW at 15 K approach) and designed an 18-exchanger crude preheat '
-    'network recovering 107 MW, roughly 90% of the target, cutting crude-train heater duty by about 70% (150 to 45 MW).',
-    'Product yields in wt% of crude: naphtha 7.1, kerosene 16.4, diesel 13.2, AGO 4.3, LVGO 12.6, HVGO 12.8, residue 32.1.',
+html += proj('Heat-Integrated Crude and Vacuum Refinery Flowsheet', 'DWSIM, Python, Pinch Analysis', [
+    'Modelled a 100 kbpd heavy sour crude and vacuum unit in DWSIM, with desalting, light-ends columns, amine treating and Claus '
+    'sulphur recovery, then designed an 18-exchanger preheat network recovering 107 MW (90% of the pinch target).',
+    'Sized the exchangers with my own design tool and split the crude into two paths to stay within pump pressure (12,748 m&sup2; '
+    'in 76 shells).',
+    'Screening economics against no heat recovery: heater duty 150 to 45 MW, US$17.7 million a year saved, 1.3-year payback on '
+    'US$22.4 million, 200,000 t CO&#8322; a year avoided.',
+])
+html += proj('Which Crudes Need a Full Assay?', 'Python, scikit-learn, Refinery Linear Programming', [
+    'Estimated distillation yields and sulphur from four quick lab tests, learning from 182 published assays of 126 crudes, and '
+    'valued each crude with a refinery linear program.',
+    'Picking the best of five unseen crudes: right 74% of the time against 54% using API gravity alone, cutting the value lost '
+    'from $0.80 to $0.27 a barrel (model refinery).',
+    'Showed that sending the least certain 30% of decisions for a full assay removes about 60% of the remaining losses.',
 ])
 html += proj('Shell-and-Tube Heat Exchanger Design Tool', 'Python, Bell&ndash;Delaware, TEMA', [
-    'Developed a Python package with CLI and web UI that sizes exchangers by Kern and Bell&ndash;Delaware methods, searches tube, '
-    'pass, shell and baffle layouts under pressure-drop and TEMA limits, and exports Excel reports.',
-    'Backed by 146 automated tests; the design search cut a sample case from 240 to 48 tubes with every check passing, and '
-    'the energy balance closes to under 0.0001 K on outlet temperature.',
+    'Developed a Python package (command line and browser) that searches tube, pass, shell and baffle layouts under pressure-drop '
+    'and TEMA limits; used it to design 17 exchangers for the refinery preheat train.',
+    'Compared against published Sinnott and Kern worked examples; 205 automated tests.',
 ])
 html += proj('Biodiesel Production Unit', 'Aspen Plus V15', [
     'Simulated an alkali-catalysed transesterification plant, reaching 96.4% one-pass conversion and 94% methanol recovery, '
@@ -98,7 +104,7 @@ html += proj('Day-Ahead Solar and Wind Power Forecasting', 'LightGBM, Quantile R
 html += section('Technical Skills')
 html += skill('Process Simulation', 'Aspen Plus, Aspen HYSYS, Aspen Dynamics, DWSIM, Peng&ndash;Robinson, crude assay characterisation')
 html += skill('Refinery &amp; Plant Units', 'crude and vacuum distillation, light-ends recovery, amine treating, MEROX sweetening, Claus sulphur recovery; studied hydrocracker, delayed coker, FCC and naphtha cracker')
-html += skill('Design &amp; Integration', 'pinch analysis, heat exchanger networks, Bell&ndash;Delaware, Kern method, TEMA, pressure-drop limits')
+html += skill('Design &amp; Integration', 'pinch analysis, heat exchanger networks, Bell&ndash;Delaware, Kern method, TEMA, capital cost and payback, refinery linear programming')
 html += skill('Safety &amp; Practice', 'OSHA safety standards, SOP compliance, mass and energy balances')
 html += skill('Process Monitoring &amp; ML', 'soft sensors, fault detection and diagnosis, statistical process monitoring (T&sup2;, SPE), scikit-learn, XGBoost, PyTorch, nonlinear MPC')
 html += skill('Languages &amp; Tools', 'Python, <span style="white-space:nowrap;font-family:sans-serif;font-size:8.6pt">C++</span>, MATLAB, NumPy, Pandas, SciPy, Matplotlib, Jupyter, pytest, Git / GitHub, Excel')

@@ -69,7 +69,7 @@
 
     <div class="hero-split">
       <div class="hero-copy">
-        <p class="hero-lede">Chemical engineering undergraduate at NIT Calicut with an interest in refinery and process plant operations. My projects include a DWSIM model of a crude and vacuum refinery with a heat-recovery network and a shell-and-tube exchanger design tool, alongside internships at Reliance, IOCL and Jubilant Ingrevia.</p>
+        <p class="hero-lede">Chemical engineering undergraduate at NIT Calicut with an interest in refinery and process plant operations. I model a crude unit and its heat-recovery network, design the exchangers with my own tool, and test how well a few lab results can guide which crude to buy, alongside internships at Reliance, IOCL and Jubilant Ingrevia.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="resume.pdf" download>
             <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -166,7 +166,7 @@
     <header class="section-head reveal">
       <p class="kicker">02 / Selected work</p>
       <h2>Process engineering projects</h2>
-      <p class="section-sub">Refinery simulation, heat integration and process design. Open one for the method, numbers and results.</p>
+      <p class="section-sub">The first three connect: a crude unit and its preheat train, the choice of crude that feeds it, and the tool that sizes its exchangers. Open one for the method and results.</p>
     </header>
 
     <div class="proj-list">
@@ -175,35 +175,51 @@
         <div class="proj-main">
           <p class="proj-tag">Process simulation · Heat integration</p>
           <h3>Heat-Integrated Crude &amp; Vacuum Refinery Flowsheet</h3>
-          <p class="proj-desc">A 100 kbpd heavy sour crude and vacuum distillation complex modelled in DWSIM, with desalting, rigorous light-ends columns, amine treating, MEROX and Claus sulphur recovery, plus an 18-exchanger crude preheat network.</p>
-          <ul class="chips"><li>DWSIM</li><li>Peng–Robinson</li><li>Pinch analysis</li><li>Heat exchanger network</li></ul>
+          <p class="proj-desc">A 100 kbpd crude and vacuum unit in DWSIM with an 18-exchanger preheat network, taken through to what a plant would ask before spending money: can the exchangers be built, what do they pay back, and what happens with a different crude?</p>
+          <ul class="chips"><li>DWSIM</li><li>Pinch analysis</li><li>Exchanger design</li><li>Economics</li><li>Python</li></ul>
         </div>
         <dl class="proj-metrics">
-          <div><dt>Heat recovered</dt><dd>107 MW</dd><span>18 exchangers, 3 trains</span></div>
-          <div><dt>Heater duty</dt><dd>−70%</dd><span>150 → 45 MW, crude trains</span></div>
-          <div><dt>Of pinch target</dt><dd>~90%</dd><span>28 MW minimum hot utility</span></div>
+          <div><dt>Net saving</dt><dd>US$17.7M</dd><span>per year, vs no heat recovery</span></div>
+          <div><dt>Payback</dt><dd>1.3 yr</dd><span>on US$22.4M installed</span></div>
+          <div><dt>Heater duty</dt><dd>−70%</dd><span>150 → 45 MW</span></div>
+        </dl>
+        <span class="proj-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </article>
+
+      <article class="proj reveal" data-project="crude-assay" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Which Crudes Need a Full Assay?">
+        <div class="proj-index">02</div>
+        <div class="proj-main">
+          <p class="proj-tag">Crude selection · Machine learning</p>
+          <h3>Which Crudes Need a Full Assay?</h3>
+          <p class="proj-desc">Estimates a crude’s yields and sulphur from four quick lab tests, values it with a refinery linear program, and shows when the uncertainty is enough to buy the wrong crude and which cargoes are worth a full assay.</p>
+          <ul class="chips"><li>Python</li><li>scikit-learn</li><li>Refinery LP</li><li>Conformal prediction</li><li>182 assays</li></ul>
+        </div>
+        <dl class="proj-metrics">
+          <div><dt>Picks best crude</dt><dd>74%</dd><span>of five; 54% on API alone</span></div>
+          <div><dt>Value lost</dt><dd>$0.27</dd><span>per barrel, vs $0.80</span></div>
+          <div><dt>Targeted assays</dt><dd>~60%</dd><span>of losses removed by testing 30%</span></div>
         </dl>
         <span class="proj-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </article>
 
       <article class="proj reveal" data-project="hx" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Shell-and-Tube Heat Exchanger Design Tool">
-        <div class="proj-index">02</div>
+        <div class="proj-index">03</div>
         <div class="proj-main">
           <p class="proj-tag">Equipment design · Software</p>
           <h3>Shell-and-Tube Heat Exchanger Design Tool</h3>
-          <p class="proj-desc">A tested Python package with a CLI and web UI that sizes exchangers by Kern and Bell–Delaware methods, searches tube, pass, shell and baffle layouts under pressure-drop and TEMA limits, and exports Excel reports.</p>
-          <ul class="chips"><li>Python</li><li>Bell–Delaware</li><li>TEMA</li><li>pytest</li><li>openpyxl</li></ul>
+          <p class="proj-desc">A tested Python package that sizes exchangers by the Bell–Delaware method, checked against published worked examples and used to design the refinery preheat train. Runs from the command line or right in the browser.</p>
+          <ul class="chips"><li>Python</li><li>Bell–Delaware</li><li>TEMA</li><li>pytest</li><li>Runs online</li></ul>
         </div>
         <dl class="proj-metrics">
-          <div><dt>Automated tests</dt><dd>146</dd><span>thermal → web UI</span></div>
+          <div><dt>Used for</dt><dd>17</dd><span>refinery preheat exchangers</span></div>
+          <div><dt>Automated tests</dt><dd>205</dd><span>incl. textbook examples</span></div>
           <div><dt>Design solver</dt><dd>240 → 48</dd><span>tubes, all checks passed</span></div>
-          <div><dt>Energy balance</dt><dd>&lt;0.0001 K</dd><span>outlet temperature error</span></div>
         </dl>
         <span class="proj-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </article>
 
       <article class="proj reveal" data-project="biodiesel" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Biodiesel Production Unit">
-        <div class="proj-index">03</div>
+        <div class="proj-index">04</div>
         <div class="proj-main">
           <p class="proj-tag">Process simulation · Reaction engineering</p>
           <h3>Biodiesel Production Unit</h3>
@@ -321,13 +337,13 @@
       </div>
       <div class="skill reveal">
         <div class="skill-head"><span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V9l4-3v14M9 20V4h5v16M14 20v-8l5-2v10M3 20h18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Refinery &amp; Plant Units</h3></div>
-        <p class="skill-use">Refinery flowsheet · IOCL, Reliance and Jubilant internships</p>
-        <ul class="chips"><li class="core">Crude &amp; vacuum distillation</li><li class="core">Sulphur recovery (Claus)</li><li>Light-ends recovery</li><li>Amine treating</li><li>MEROX sweetening</li><li>Hydrocracker · Coker · FCC</li><li>Naphtha cracker</li><li>Choline chloride plant</li></ul>
+        <p class="skill-use">Refinery flowsheet · Crude selection · Three internships</p>
+        <ul class="chips"><li class="core">Crude &amp; vacuum distillation</li><li class="core">Sulphur recovery (Claus)</li><li>Light-ends recovery</li><li>Amine treating</li><li>MEROX sweetening</li><li>Hydrocracker · Coker · FCC</li><li>Crude valuation (refinery LP)</li><li>Naphtha cracker</li><li>Choline chloride plant</li></ul>
       </div>
       <div class="skill reveal">
         <div class="skill-head"><span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17 17 4l3 3L7 20H4v-3zM13 8l3 3M7 14l2 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Design &amp; Integration</h3></div>
         <p class="skill-use">Refinery heat-exchanger network · Exchanger design tool</p>
-        <ul class="chips"><li class="core">Pinch analysis</li><li class="core">Heat exchanger networks</li><li>Bell–Delaware</li><li>Kern method</li><li>TEMA</li><li>Pressure-drop limits</li></ul>
+        <ul class="chips"><li class="core">Pinch analysis</li><li class="core">Heat exchanger networks</li><li>Bell–Delaware</li><li>Kern method</li><li>TEMA</li><li>Pressure-drop limits</li><li>Capital cost &amp; payback</li></ul>
       </div>
       <div class="skill reveal">
         <div class="skill-head"><span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6L12 3zM8.8 12l2.4 2.4 4.2-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Safety &amp; Plant Practice</h3></div>
@@ -336,8 +352,8 @@
       </div>
       <div class="skill reveal">
         <div class="skill-head"><span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 12 16 8M12 4v2M4 12h2M18 12h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><h3>Process Monitoring &amp; ML</h3></div>
-        <p class="skill-use">Soft sensor · Tennessee Eastman · Milling machine</p>
-        <ul class="chips"><li class="core">Soft sensors</li><li class="core">Fault detection &amp; diagnosis</li><li>scikit-learn</li><li>XGBoost</li><li>LightGBM</li><li>Statistical process monitoring (T², SPE)</li><li>Predictive maintenance</li><li>Time-series validation</li></ul>
+        <p class="skill-use">Crude assay · Soft sensor · Tennessee Eastman</p>
+        <ul class="chips"><li class="core">Soft sensors</li><li class="core">Fault detection &amp; diagnosis</li><li>scikit-learn</li><li>XGBoost</li><li>LightGBM</li><li>Statistical process monitoring (T², SPE)</li><li>Predictive maintenance</li><li>Time-series validation</li><li>Conformal prediction</li></ul>
       </div>
       <div class="skill reveal">
         <div class="skill-head"><span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 15h4l3-8 4 12 3-6h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Process Control</h3></div>
@@ -502,6 +518,7 @@
         <ul class="chips" id="modalTools"></ul>
       </div>
       <a class="btn btn-primary" id="modalRepo" href="#" target="_blank" rel="noopener">View repository ↗</a>
+      <a class="btn btn-ghost" id="modalDemo" target="_blank" rel="noopener" style="display:none">Try it online ↗</a>
     </div>
   </div>
 </div>
