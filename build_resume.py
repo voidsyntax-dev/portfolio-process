@@ -88,25 +88,13 @@ html += proj('Tennessee Eastman Fault Detection and Diagnosis', 'PCA, XGBoost, L
     'Detected 98.0% of faulty runs with 86.5% diagnosis accuracy at 0.20% false alarms across 20 faults and 52 process '
     'variables on the official benchmark split, with thresholds set only on held-out normal runs.',
 ])
-html += proj('Reinforcement Learning Control of a Van de Vusse CSTR', 'PPO, Imitation Learning, MPC', [
-    'An MPC-guided PPO agent matched nonlinear MPC tracking error (0.046 vs 0.110 mol/L for PI) on a held-out plant with '
-    '15&ndash;22% kinetic mismatch, at 0.6 ms per decision and with no temperature-limit violations.',
-])
-html += proj('Pressure-Gauge Reader for Compressor Leak Detection', 'YOLO11-Pose, OpenCV, Computer Vision', [
-    'Read analog gauges to about &plusmn;0.005 kg/cm&sup2; using keypoint detection and homography, and ran live '
-    'leak / no-leak tests on a compressor from a phone camera stream.',
-])
-html += proj('Day-Ahead Solar and Wind Power Forecasting', 'LightGBM, Quantile Regression', [
-    'Cut nRMSE by 54% for solar over persistence and beat the grid operator&rsquo;s own day-ahead forecast for onshore '
-    '(3.94 vs 4.08%) and offshore wind (8.57 vs 8.85%), using only inputs available at issue time.',
-])
 
 html += section('Technical Skills')
 html += skill('Process Simulation', 'Aspen Plus, Aspen HYSYS, Aspen Dynamics, DWSIM, Peng&ndash;Robinson, crude assay characterisation')
 html += skill('Refinery &amp; Plant Units', 'crude and vacuum distillation, light-ends recovery, amine treating, MEROX sweetening, Claus sulphur recovery; studied hydrocracker, delayed coker, FCC and naphtha cracker')
 html += skill('Design &amp; Integration', 'pinch analysis, heat exchanger networks, Bell&ndash;Delaware, Kern method, TEMA, capital cost and payback, refinery linear programming')
 html += skill('Safety &amp; Practice', 'OSHA safety standards, SOP compliance, mass and energy balances')
-html += skill('Process Monitoring &amp; ML', 'soft sensors, fault detection and diagnosis, statistical process monitoring (T&sup2;, SPE), scikit-learn, XGBoost, PyTorch, nonlinear MPC')
+html += skill('Process Monitoring &amp; ML', 'soft sensors, fault detection and diagnosis, statistical process monitoring (T&sup2;, SPE), scikit-learn, XGBoost, PyTorch, LSTM autoencoder')
 html += skill('Languages &amp; Tools', 'Python, <span style="white-space:nowrap;font-family:sans-serif;font-size:8.6pt">C++</span>, MATLAB, NumPy, Pandas, SciPy, Matplotlib, Jupyter, pytest, Git / GitHub, Excel')
 
 html += section('Education')
@@ -228,6 +216,25 @@ data = src.extract_image(img[0])['image']
 px, py, pw, ph = 490, 24, 69, 89
 pg.insert_image(fitz.Rect(px, py, px + pw, py + ph), stream=data, keep_proportion=False)
 pg.draw_rect(fitz.Rect(px, py, px + pw, py + ph), color=(0.55, 0.55, 0.55), width=0.6)
+
+# ---- project titles link to their repositories
+_GH = 'https://github.com/voidsyntax-dev'
+_CHEME = _GH + '/Chemical-Engineering-Projects/tree/main/'
+LINKS = {
+    'Soft Sensor for Ethylbenzene Production': _CHEME + 'Soft%20Sensor%20for%20Ethylbenzene%20Production',
+    'Tennessee Eastman Fault Detection and Diagnosis': _GH + '/Tennessee-Eastman',
+    'Which Crudes Need a Full Assay?': _CHEME + 'Crude%20Assay%20Predictor',
+    'Heat-Integrated Crude and Vacuum Refinery Flowsheet': _CHEME + 'Crude%20and%20Vacuum%20Refinery%20Flowsheet%20with%20Heat%20Integration%20(DWSIM)',
+    'Shell-and-Tube Heat Exchanger Design Tool': _CHEME + 'Shell%20and%20Tube%20heat%20exchanger%20design',
+    'Biodiesel Production Unit': _CHEME + 'Biodiesel%20production%20Unit',
+}
+for _title, _url in LINKS.items():
+    _found = 0
+    for _pg in doc:
+        for _r in _pg.search_for(_title) or _pg.search_for(_title.replace("fi", "\ufb01")):   # the PDF may store fi as one ligature character
+            if _r.x0 < 60:                     # only the project heading, which starts at the left margin
+                _pg.insert_link({'kind': fitz.LINK_URI, 'from': fitz.Rect(_r.x0, _r.y0 + 2.5, _r.x1, _r.y1 - 3), 'uri': _url}); _found += 1
+    assert _found == 1, (_title, _found)
 
 doc.set_metadata({'title': 'Anant Mukherjee - Resume', 'author': 'Anant Mukherjee'})
 doc.save(str(OUT), garbage=3, deflate=True)

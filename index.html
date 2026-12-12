@@ -243,7 +243,7 @@
     <header class="section-head reveal">
       <p class="kicker">03 / Machine learning &amp; data</p>
       <h2>Data-driven process work</h2>
-      <p class="section-sub">Where machine learning meets plant data: soft sensing, fault detection, control and forecasting, plus a few software builds.</p>
+      <p class="section-sub">Where machine learning meets plant data: soft sensing, fault detection, process control and equipment failure prediction.</p>
     </header>
     <p class="mini-group-label reveal">Process data &amp; machine learning</p>
     <div class="mini-grid">
@@ -265,56 +265,11 @@
         <p>An MPC-guided PPO controller that matches nonlinear MPC on plants it never saw, at 0.6 ms per decision.</p>
         <span class="mini-foot">Case study · PPO · CasADi <i>→</i></span>
       </a>
-      <a class="mini reveal" href="#energy">
-        <span class="mini-tag">Forecasting</span>
-        <h3>Day-Ahead Solar &amp; Wind Forecasting</h3>
-        <p>Belgian solar and wind forecasts from ECMWF weather data; beats the grid operator on onshore and offshore wind.</p>
-        <span class="mini-foot">Case study · LightGBM · pvlib <i>→</i></span>
-      </a>
       <a class="mini reveal" href="#predictive-maintenance">
         <span class="mini-tag">Classification</span>
         <h3>Predictive Maintenance of a Milling Machine</h3>
         <p>11 models and 7 resampling strategies on 10,000 records; cost-optimal threshold catches 84% of failures at 95% precision.</p>
         <span class="mini-foot">Case study · scikit-learn · XGBoost <i>→</i></span>
-      </a>
-      <a class="mini reveal" href="#gauge-reader">
-        <span class="mini-tag">Computer vision</span>
-        <h3>Pressure-Gauge Reader for Leak Detection</h3>
-        <p>YOLO11 pose model finds dial keypoints and a homography removes camera tilt, reading to about ±0.005 kg/cm².</p>
-        <span class="mini-foot">Case study · YOLO11 · OpenCV <i>→</i></span>
-      </a>
-      <a class="mini reveal" href="#micro-llm">
-        <span class="mini-tag">Language models</span>
-        <h3>MicroLLM</h3>
-        <p>A 61.5M-parameter GPT-style chat model trained from scratch on free Kaggle T4 GPUs: RoPE, RMSNorm, SwiGLU, ~2.3B pretraining tokens.</p>
-        <span class="mini-foot">Case study · PyTorch · DDP <i>→</i></span>
-      </a>
-      <a class="mini reveal" href="#lunar-lander">
-        <span class="mini-tag">Reinforcement learning</span>
-        <h3>Lunar Lander: Centred Landings</h3>
-        <p>PPO with a training-only shaping wrapper. Solves 84% of 200 seeds and 65% in strong unseen wind.</p>
-        <span class="mini-foot">Case study · Stable-Baselines3 <i>→</i></span>
-      </a>
-    </div>
-    <p class="mini-group-label reveal">Software &amp; practice</p>
-    <div class="mini-grid three">
-      <a class="mini reveal" href="#skillsetu">
-        <span class="mini-tag">Full-stack web</span>
-        <h3>SkillSetu</h3>
-        <p>Career-first skill mastery for engineering students: 36 careers, 262 subskills, 2,000+ practice questions and an AI tutor.</p>
-        <span class="mini-foot">Case study · Next.js · TypeScript · Prisma <i>→</i></span>
-      </a>
-      <a class="mini reveal" href="#nitc-lite">
-        <span class="mini-tag">Android</span>
-        <h3>NITC Lite</h3>
-        <p>Student companion app for NIT Calicut: attendance projections, deadlines, bus and mess timetables, campus Wi-Fi login.</p>
-        <span class="mini-foot">Case study · Kotlin · Jetpack Compose <i>→</i></span>
-      </a>
-      <a class="mini reveal" href="#deep-ml">
-        <span class="mini-tag">Practice</span>
-        <h3>Deep-ML Solutions</h3>
-        <p>Hand-written implementations of ML and linear-algebra problems, tracked with an interactive progress portfolio.</p>
-        <span class="mini-foot">Case study · Python · NumPy <i>→</i></span>
       </a>
     </div>
   </div>
@@ -352,23 +307,18 @@
       </div>
       <div class="skill reveal">
         <div class="skill-head"><span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 12 16 8M12 4v2M4 12h2M18 12h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><h3>Process Monitoring &amp; ML</h3></div>
-        <p class="skill-use">Crude assay · Soft sensor · Tennessee Eastman</p>
-        <ul class="chips"><li class="core">Soft sensors</li><li class="core">Fault detection &amp; diagnosis</li><li>scikit-learn</li><li>XGBoost</li><li>LightGBM</li><li>Statistical process monitoring (T², SPE)</li><li>Predictive maintenance</li><li>Time-series validation</li><li>Conformal prediction</li></ul>
+        <p class="skill-use">Crude assay · Soft sensor · Tennessee Eastman · Milling machine</p>
+        <ul class="chips"><li class="core">Soft sensors</li><li class="core">Fault detection &amp; diagnosis</li><li>scikit-learn</li><li>XGBoost</li><li>PyTorch</li><li>LSTM autoencoder</li><li>Statistical process monitoring (T², SPE)</li><li>Predictive maintenance</li><li>Time-series validation</li><li>Conformal prediction</li></ul>
       </div>
       <div class="skill reveal">
         <div class="skill-head"><span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 15h4l3-8 4 12 3-6h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Process Control</h3></div>
-        <p class="skill-use">Van de Vusse CSTR · Lunar Lander</p>
+        <p class="skill-use">Van de Vusse CSTR</p>
         <ul class="chips"><li class="core">Nonlinear MPC</li><li class="core">PI tuning</li><li>CasADi · IPOPT</li><li>PPO</li><li>Stable-Baselines3</li><li>Gymnasium</li><li>Behaviour cloning · DAgger</li></ul>
-      </div>
-      <div class="skill reveal">
-        <div class="skill-head"><span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="5" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="19" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="19" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 7.8 10.2 11M7 16.2l3.2-3.2M13.8 11 17 7.8M13.8 13l3.2 3.2" stroke="currentColor" stroke-width="1.7"/></svg></span><h3>Deep Learning &amp; Vision</h3></div>
-        <p class="skill-use">Tennessee Eastman · Pressure-gauge reader · MicroLLM</p>
-        <ul class="chips"><li class="core">PyTorch</li><li class="core">YOLO11 pose</li><li>OpenCV</li><li>LSTM autoencoder</li><li>Transformers from scratch</li><li>DDP · mixed precision</li></ul>
       </div>
       <div class="skill reveal">
         <div class="skill-head"><span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Languages</h3></div>
         <p class="skill-use">Across all public repositories</p>
-        <ul class="chips"><li class="core">Python</li><li class="core">C++</li><li class="core">MATLAB</li><li>TypeScript</li><li>Kotlin</li><li>Next.js</li><li>Jetpack Compose</li></ul>
+        <ul class="chips"><li class="core">Python</li><li class="core">C++</li><li class="core">MATLAB</li></ul>
       </div>
       <div class="skill reveal">
         <div class="skill-head"><span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5l3 3 5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><h3>Data &amp; Tools</h3></div>
