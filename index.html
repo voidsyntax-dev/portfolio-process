@@ -166,7 +166,7 @@
     <header class="section-head reveal">
       <p class="kicker">02 / Selected work</p>
       <h2>Process engineering projects</h2>
-      <p class="section-sub">The first three connect: a crude unit and its preheat train, the choice of crude that feeds it, and the tool that sizes its exchangers. Open one for the method and results.</p>
+      <p class="section-sub">Three of these connect: a crude unit and its preheat train, the choice of crude that feeds it, and the tool that sizes its exchangers. Open one for the method and results.</p>
     </header>
 
     <div class="proj-list">
@@ -186,8 +186,24 @@
         <span class="proj-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </article>
 
-      <article class="proj reveal" data-project="crude-assay" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Which Crudes Need a Full Assay?">
+      <article class="proj reveal" data-project="recover-or-warn" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Recover or Warn, fault-tolerant control of the Tennessee Eastman process">
         <div class="proj-index">02</div>
+        <div class="proj-main">
+          <p class="proj-tag">Process control · Plant safety</p>
+          <h3>Recover or Warn: Fault-Tolerant Plant Supervision</h3>
+          <p class="proj-desc">A supervisor for the Tennessee Eastman benchmark plant that acts when a fault threatens a shutdown: it detects the fault, estimates the compositions, adjusts the plant’s settings to keep it running, and warns the operator when it may not manage to.</p>
+          <ul class="chips"><li>Reinforcement learning</li><li>MPC</li><li>XGBoost</li><li>Soft sensing</li><li>Fortran simulator</li></ul>
+        </div>
+        <dl class="proj-metrics">
+          <div><dt>Shutdowns avoided</dt><dd>80–97%</dd><span>PPO, 4 seeds; 45% with base control</span></div>
+          <div><dt>Against MPC</dt><dd>65%</dd><span>held by linear MPC on the same runs</span></div>
+          <div><dt>Soft sensor error</dt><dd>1.6–4.9×</dd><span>lower than the last analyser value</span></div>
+        </dl>
+        <span class="proj-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </article>
+
+      <article class="proj reveal" data-project="crude-assay" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Which Crudes Need a Full Assay?">
+        <div class="proj-index">03</div>
         <div class="proj-main">
           <p class="proj-tag">Crude selection · Machine learning</p>
           <h3>Which Crudes Need a Full Assay?</h3>
@@ -203,7 +219,7 @@
       </article>
 
       <article class="proj reveal" data-project="hx" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Shell-and-Tube Heat Exchanger Design Tool">
-        <div class="proj-index">03</div>
+        <div class="proj-index">04</div>
         <div class="proj-main">
           <p class="proj-tag">Equipment design · Software</p>
           <h3>Shell-and-Tube Heat Exchanger Design Tool</h3>
@@ -219,7 +235,7 @@
       </article>
 
       <article class="proj reveal" data-project="biodiesel" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Biodiesel Production Unit">
-        <div class="proj-index">04</div>
+        <div class="proj-index">05</div>
         <div class="proj-main">
           <p class="proj-tag">Process simulation · Reaction engineering</p>
           <h3>Biodiesel Production Unit</h3>
@@ -243,21 +259,21 @@
     <header class="section-head reveal">
       <p class="kicker">03 / Machine learning &amp; data</p>
       <h2>Data-driven process work</h2>
-      <p class="section-sub">Where machine learning meets plant data: soft sensing, fault detection, process control and equipment failure prediction.</p>
+      <p class="section-sub">Where machine learning meets plant data: soft sensing, fault detection, process control and equipment failure prediction, plus a small language model built from scratch.</p>
     </header>
     <p class="mini-group-label reveal">Process data &amp; machine learning</p>
-    <div class="mini-grid">
+    <div class="mini-grid three">
+      <a class="mini reveal" href="#predictive-maintenance">
+        <span class="mini-tag">Classification</span>
+        <h3>Predictive Maintenance of a Milling Machine</h3>
+        <p>11 models and 7 resampling strategies on 10,000 records; cost-optimal threshold catches 84% of failures at 95% precision.</p>
+        <span class="mini-foot">Case study · scikit-learn · XGBoost <i>→</i></span>
+      </a>
       <a class="mini reveal" href="#soft-sensor">
         <span class="mini-tag">Soft sensing</span>
         <h3>Soft Sensor for Ethylbenzene Production</h3>
         <p>Real-time ethylbenzene and diethylbenzene estimates from live plant readings, trained on an Aspen Dynamics reactor model. R² 0.979 on held-out data.</p>
         <span class="mini-foot">Case study · scikit-learn · MLP <i>→</i></span>
-      </a>
-      <a class="mini reveal" href="#tep">
-        <span class="mini-tag">Fault detection</span>
-        <h3>Tennessee Eastman Fault Detection</h3>
-        <p>20 faults across 52 process variables on the official benchmark. XGBoost detects 98.0% of faulty runs at 0.20% false alarms.</p>
-        <span class="mini-foot">Case study · PCA · XGBoost · LSTM <i>→</i></span>
       </a>
       <a class="mini reveal" href="#rl-cstr">
         <span class="mini-tag">Process control</span>
@@ -265,11 +281,17 @@
         <p>An MPC-guided PPO controller that matches nonlinear MPC on plants it never saw, at 0.6 ms per decision.</p>
         <span class="mini-foot">Case study · PPO · CasADi <i>→</i></span>
       </a>
-      <a class="mini reveal" href="#predictive-maintenance">
-        <span class="mini-tag">Classification</span>
-        <h3>Predictive Maintenance of a Milling Machine</h3>
-        <p>11 models and 7 resampling strategies on 10,000 records; cost-optimal threshold catches 84% of failures at 95% precision.</p>
-        <span class="mini-foot">Case study · scikit-learn · XGBoost <i>→</i></span>
+      <a class="mini reveal" href="#tep">
+        <span class="mini-tag">Fault detection</span>
+        <h3>Tennessee Eastman Fault Detection</h3>
+        <p>20 faults across 52 process variables on the official benchmark. XGBoost detects 98.0% of faulty runs at 0.20% false alarms.</p>
+        <span class="mini-foot">Case study · PCA · XGBoost · LSTM <i>→</i></span>
+      </a>
+      <a class="mini reveal" href="#micro-llm">
+        <span class="mini-tag">Language models</span>
+        <h3>MicroLLM</h3>
+        <p>A 61.5M-parameter GPT-style chat model trained from scratch on free Kaggle T4 GPUs: RoPE, RMSNorm, SwiGLU, ~2.3B pretraining tokens and chat fine-tuning.</p>
+        <span class="mini-foot">Case study · PyTorch · DDP · BPE tokenizer <i>→</i></span>
       </a>
     </div>
   </div>

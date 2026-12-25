@@ -25,9 +25,9 @@ def head(left, right, sub_l=None, sub_r=None, lead=''):
         h += '<tr><td class="l"><i>%s</i></td><td class="r"><i>%s</i></td></tr>' % (sub_l or '', sub_r or '')
     return h + '</table>'
 
-def proj(title, tools, bullets):
+def proj(title, tools, bullets, brk=False):
     li = ''.join('<li>%s</li>' % b for b in bullets)
-    return '<div class="pj"><p class="pt"><b>%s</b> | <i>%s</i></p><ul>%s</ul></div>' % (title, tools, li)
+    return '<div class="pj%s"><p class="pt"><b>%s</b> | <i>%s</i></p><ul>%s</ul></div>' % (' brk' if brk else '', title, tools, li)
 
 def section(name): return '<h2>%s</h2>' % name
 
@@ -55,38 +55,34 @@ html += ('<ul><li>Analyzed the end-to-end production of aqueous choline chloride
 
 html += section('Process Engineering Projects')
 html += proj('Heat-Integrated Crude and Vacuum Refinery Flowsheet', 'DWSIM, Python, Pinch Analysis', [
-    'Modelled a 100 kbpd heavy sour crude and vacuum unit in DWSIM, with desalting, light-ends columns, amine treating and Claus '
-    'sulphur recovery, then designed an 18-exchanger preheat network recovering 107 MW (90% of the pinch target).',
-    'Sized the exchangers with my own design tool and split the crude into two paths to stay within pump pressure (12,748 m&sup2; '
-    'in 76 shells).',
-    'Screening economics against no heat recovery: heater duty 150 to 45 MW, US$17.7 million a year saved, 1.3-year payback on '
-    'US$22.4 million, 200,000 t CO&#8322; a year avoided.',
+    'Cut crude furnace heat duty from 150 to 45 MW by reusing hot-product heat: about US$17.7 million a year saved, 1.3-year payback, 200,000 t less CO&#8322; a year (estimates).',
+    'Modelled a 100,000 barrel-per-day heavy sour crude and vacuum unit in DWSIM, including desalting, light-ends recovery, amine treating and sulphur recovery.',
+    'Designed an 18-exchanger preheat network recovering 107 MW, and split the crude into two paths so that pressure drop stays within what the pumps can supply.',
+    'Sized the exchangers with my own design tool (12,748 m&sup2; in 76 shells, about US$22.4 million installed).',
+    'Switching to a lighter crude such as Upper Zakum would add about US$1.2 million a year in furnace fuel.',
+])
+html += proj('Recover or Warn: Fault-Tolerant Plant Supervision', 'Reinforcement Learning, MPC, XGBoost', bullets=[
+    'An AI controller prevented a plant shutdown in 80&ndash;97% of serious fault tests, against 65% for advanced process control (MPC) and 45% for basic control loops alone (simulated 48-hour runs, four separate trainings).',
+    'When a fault appears, the system detects it, adjusts production rate, purge, levels and temperature to keep the plant running, and tells the operator the chance of recovery and the time left to act.',
+    'It still saved 65&ndash;83% of runs when faults were more severe than any it had learned from, and never caused a shutdown on a harmless fault (Tennessee Eastman benchmark plant).',
+    'Just cutting production at the alarm saved only 48% of cases; the AI moves several settings together.',
 ])
 html += proj('Which Crudes Need a Full Assay?', 'Python, scikit-learn, Refinery Linear Programming', [
-    'Estimated distillation yields and sulphur from four quick lab tests, learning from 182 published assays of 126 crudes, and '
-    'valued each crude with a refinery linear program.',
-    'Picking the best of five unseen crudes: right 74% of the time against 54% using API gravity alone, cutting the value lost '
-    'from $0.80 to $0.27 a barrel (model refinery).',
-    'Showed that sending the least certain 30% of decisions for a full assay removes about 60% of the remaining losses.',
+    'Picked the best of five unseen crudes 74% of the time, against 54% using API gravity alone, cutting the value lost from $0.80 to $0.27 a barrel (model refinery).',
+    'Predicted product yields and sulphur from four quick lab tests instead of a full assay, learning from 182 published assays of 126 crudes.',
+    'Showed which purchases are too uncertain to decide: full assays on the riskiest 30% remove about 60% of the remaining losses.',
 ])
-html += proj('Shell-and-Tube Heat Exchanger Design Tool', 'Python, Bell&ndash;Delaware, TEMA', [
-    'Developed a Python package (command line and browser) that searches tube, pass, shell and baffle layouts under pressure-drop '
-    'and TEMA limits; used it to design 17 exchangers for the refinery preheat train.',
-    'Compared against published Sinnott and Kern worked examples; 205 automated tests.',
-])
-html += proj('Biodiesel Production Unit', 'Aspen Plus V15', [
-    'Simulated an alkali-catalysed transesterification plant, reaching 96.4% one-pass conversion and 94% methanol recovery, '
-    'with FAME at 99.7 wt% to meet the EN 14214 specification.',
+html += proj('Shell-and-Tube Heat Exchanger Design Tool', 'Python, Bell&ndash;Delaware, TEMA', bullets=[
+    'Built a design tool that respects pressure-drop and TEMA limits; used it for 17 preheat-train exchangers.',
+    'Checked its results against published textbook examples (Sinnott and Kern), with 205 automated tests.',
 ])
 
 html += section('Data &amp; Machine Learning Projects')
 html += proj('Soft Sensor for Ethylbenzene Production', 'Aspen Dynamics, Python, scikit-learn', [
-    'Estimated outlet ethylbenzene and diethylbenzene compositions from live temperature, pressure, flow and level readings '
-    'using dynamic Aspen Dynamics data and a time-ordered split; MLPs reached R&sup2; of 0.979 and 0.892.',
+    'Estimated product compositions continuously from ordinary temperature, pressure, flow and level readings, without waiting for an analyser; predictions closely matched simulated plant data (R&sup2; 0.979 for ethylbenzene, 0.892 for trace diethylbenzene).',
 ])
-html += proj('Tennessee Eastman Fault Detection and Diagnosis', 'PCA, XGBoost, LSTM Autoencoder', [
-    'Detected 98.0% of faulty runs with 86.5% diagnosis accuracy at 0.20% false alarms across 20 faults and 52 process '
-    'variables on the official benchmark split, with thresholds set only on held-out normal runs.',
+html += proj('Predictive Maintenance of a Milling Machine', 'Python, scikit-learn, Gradient Boosting', [
+    'Detected 84% of machine failures in unseen records, with 95% of its alarms being genuine, and set the alarm level by the cost of a missed failure against a false alarm.',
 ])
 
 html += section('Technical Skills')
@@ -95,7 +91,7 @@ html += skill('Refinery &amp; Plant Units', 'crude and vacuum distillation, ligh
 html += skill('Design &amp; Integration', 'pinch analysis, heat exchanger networks, Bell&ndash;Delaware, Kern method, TEMA, capital cost and payback, refinery linear programming')
 html += skill('Safety &amp; Practice', 'OSHA safety standards, SOP compliance, mass and energy balances')
 html += skill('Process Monitoring &amp; ML', 'soft sensors, fault detection and diagnosis, statistical process monitoring (T&sup2;, SPE), scikit-learn, XGBoost, PyTorch, LSTM autoencoder')
-html += skill('Languages &amp; Tools', 'Python, <span style="white-space:nowrap;font-family:sans-serif;font-size:8.6pt">C++</span>, MATLAB, NumPy, Pandas, SciPy, Matplotlib, Jupyter, pytest, Git / GitHub, Excel')
+html += skill('Languages &amp; Tools', 'Python, <span style="white-space:nowrap;font-family:sans-serif;font-size:9.4pt">C++</span>, MATLAB, NumPy, Pandas, SciPy, Matplotlib, Jupyter, Git / GitHub, Excel')
 
 html += section('Education')
 html += head('National Institute of Technology Calicut', 'May 2028', 'B.Tech, Chemical Engineering &mdash; CGPA: 8.78 / 10', 'Kozhikode, Kerala')
@@ -111,25 +107,26 @@ html += '<tr><td class="l">JEE Mains All India Rank 20,972</td><td class="r"><i>
 html += '<tr><td class="l">JEE Advanced All India Rank 20,466</td><td class="r"><i>2024</i></td></tr></table>'
 
 css = '''
-body{margin:0;padding:0;font-family:serif;font-size:9.3pt;line-height:1.155;color:#000}
-h2{font-size:11.5pt;font-weight:normal;margin:7pt 0 3pt 0;padding-bottom:1pt;border-bottom:0.6pt solid #000}
+body{margin:0;padding:0;font-family:serif;font-size:10.33pt;line-height:1.210;color:#000}
+h2{font-size:12.5pt;font-weight:normal;margin:10.06pt 0 4.12pt 0;padding-bottom:1.5pt;border-bottom:0.6pt solid #000}
 p{margin:0}
 .just{text-align:justify}
-table.e{width:100%;margin:2.5pt 0 0 0;border-collapse:collapse}
+table.e{width:100%;margin:4.12pt 0 0 0;border-collapse:collapse}
 td{padding:0;vertical-align:top}
 td.l{text-align:left}
 td.r{text-align:right}
-p.pt{margin:3.5pt 0 0 0}
+p.pt{margin:5.49pt 0 0 0}
 .pj{page-break-inside:avoid}
-p.sk{margin:1.2pt 0 0 0;text-align:justify}
-ul{margin:1.5pt 0 0 0;padding-left:11pt;list-style-type:disc}
-li{margin:0 0 0.9pt 0;text-align:justify}
+.brk{page-break-before:always}
+p.sk{margin:2.56pt 0 0 0;text-align:justify}
+ul{margin:2.56pt 0 0 0;padding-left:12pt;list-style-type:disc}
+li{margin:0 0 1.83pt 0;text-align:justify}
 '''
 
 # ------------------------------------------------------------------ body pages
 A4 = fitz.paper_rect('a4')
 def rectfn(n, filled):
-    return A4, (fitz.Rect(36, 128, 559, 808) if n == 0 else fitz.Rect(36, 36, 559, 808)), None
+    return A4, (fitz.Rect(36, 118, 559, 808) if n == 0 else fitz.Rect(36, 36, 559, 808)), None
 
 story = fitz.Story(html=html, user_css=css)
 writer = fitz.DocumentWriter(str(TMP))
@@ -148,7 +145,7 @@ for word_i, word in enumerate(['Anant', 'Mukherjee']):
     for k, ch in enumerate(word):
         size = 24 if k == 0 else 19
         t = ch.upper()
-        pg.insert_text((x, 52), t, fontname=F, fontsize=size)
+        pg.insert_text((x, 40), t, fontname=F, fontsize=size)
         x += fitz.get_text_length(t, fontname=F, fontsize=size) + 0.4
     x += 8
 
@@ -181,7 +178,7 @@ def icon(kind, cx, cy):
 
 rows = [('phone', PHONE, None), ('mail', EMAIL, 'mailto:' + EMAIL), ('in', LINKEDIN, 'https://www.' + LINKEDIN),
         ('gh', GITHUB, 'https://' + GITHUB), ('globe', SHOW, URL)]
-y = 70
+y = 58
 for kind, text, link in rows:
     icon(kind, 41, y - 3.2)
     pg.insert_text((52, y), text, fontname=F, fontsize=9.3)
@@ -194,9 +191,9 @@ qr = segno.make(URL, error='m', boost_error=False)
 mat = [list(r) for r in qr.matrix]
 N = len(mat)
 quiet = 0
-size = 82
+size = 78
 cell = size / N
-qx, qy = 386, 26
+qx, qy = 386, 24
 pg.draw_rect(fitz.Rect(qx - 2, qy - 2, qx + size + 2, qy + size + 2), color=None, fill=(1, 1, 1))
 sh = pg.new_shape()
 for r_i, row in enumerate(mat):
@@ -222,18 +219,18 @@ _GH = 'https://github.com/voidsyntax-dev'
 _CHEME = _GH + '/Chemical-Engineering-Projects/tree/main/'
 LINKS = {
     'Soft Sensor for Ethylbenzene Production': _CHEME + 'Soft%20Sensor%20for%20Ethylbenzene%20Production',
-    'Tennessee Eastman Fault Detection and Diagnosis': _GH + '/Tennessee-Eastman',
+    'Predictive Maintenance of a Milling Machine': _CHEME + 'Predictive%20Maintenance%20of%20Milling%20Machine',
     'Which Crudes Need a Full Assay?': _CHEME + 'Crude%20Assay%20Predictor',
     'Heat-Integrated Crude and Vacuum Refinery Flowsheet': _CHEME + 'Crude%20and%20Vacuum%20Refinery%20Flowsheet%20with%20Heat%20Integration%20(DWSIM)',
     'Shell-and-Tube Heat Exchanger Design Tool': _CHEME + 'Shell%20and%20Tube%20heat%20exchanger%20design',
-    'Biodiesel Production Unit': _CHEME + 'Biodiesel%20production%20Unit',
+    'Recover or Warn: Fault-Tolerant Plant Supervision': _CHEME + 'Tennessee%20Eastman%20recover-or-warn',
 }
 for _title, _url in LINKS.items():
     _found = 0
     for _pg in doc:
         for _r in _pg.search_for(_title) or _pg.search_for(_title.replace("fi", "\ufb01")):   # the PDF may store fi as one ligature character
-            if _r.x0 < 60:                     # only the project heading, which starts at the left margin
-                _pg.insert_link({'kind': fitz.LINK_URI, 'from': fitz.Rect(_r.x0, _r.y0 + 2.5, _r.x1, _r.y1 - 3), 'uri': _url}); _found += 1
+            if _r.x0 < 90:                     # only the project heading, which starts at the left margin
+                _pg.insert_link({'kind': fitz.LINK_URI, 'from': fitz.Rect(36, _r.y0 + 2.5, _r.x1, _r.y1 - 3), 'uri': _url}); _found += 1
     assert _found == 1, (_title, _found)
 
 doc.set_metadata({'title': 'Anant Mukherjee - Resume', 'author': 'Anant Mukherjee'})
